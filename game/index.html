@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Ring — chain the ring</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="shell" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◉</span>
+      <span class="brand-name">WORD RING</span>
+      <span class="brand-tag">chain the ring</span>
+    </div>
+    <div class="meters">
+      <div class="meter"><span class="meter-label">Score</span><span class="meter-value" id="score">0</span></div>
+      <div class="meter"><span class="meter-label">Chain</span><span class="meter-value" id="chain">×0</span></div>
+      <div class="meter"><span class="meter-label">Time</span><span class="meter-value" id="time">1:30</span></div>
+    </div>
+  </header>
+
+  <div class="timebar" aria-hidden="true"><div class="timebar-fill" id="timebar"></div></div>
+
+  <section class="stage" id="stage" aria-label="Letter ring">
+    <div class="ring" id="ring"></div>
+    <div class="hub" id="hub">
+      <span class="hub-label" id="hubLabel">START ANY WORD</span>
+      <span class="hub-letter" id="hubLetter">?</span>
+      <span class="hub-sub" id="hubSub">tap ring letters</span>
+    </div>
+  </section>
+
+  <section class="wordline" aria-label="Current word">
+    <div class="current-word" id="currentWord"><span class="word-empty">tap letters on the ring…</span></div>
+    <div class="feedback" id="feedback" role="status">Round: 90 seconds. Chain words, spin the ring.</div>
+  </section>
+
+  <section class="controls" aria-label="Actions">
+    <button class="btn btn-ghost" id="btnClear" type="button">Clear</button>
+    <button class="btn btn-ghost" id="btnShuffle" type="button">Shuffle ↻</button>
+    <button class="btn btn-gold" id="btnSubmit" type="button">Play word ⏎</button>
+    <button class="btn btn-teal" id="btnHowto" type="button">How to play</button>
+  </section>
+
+  <section class="history" aria-label="Words played">
+    <h2 class="history-title">Words played</h2>
+    <ol class="history-list" id="history"></ol>
+  </section>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+      <h1 class="panel-title" id="panelTitle">How to play</h1>
+      <div class="panel-body" id="panelBody"></div>
+      <button class="btn btn-gold btn-wide" id="panelAction" type="button">Start round</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
